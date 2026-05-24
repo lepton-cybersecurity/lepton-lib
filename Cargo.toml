@@ -1,0 +1,75 @@
+[package]
+name = "lepton-lib"
+version = "0.1.0"
+edition = "2024"
+authors = ["c1ph3rC4t"]
+categories = []
+description = "To be base library for all Lepton applications to be built on."
+homepage = "https://github.com/lepton-cybersecurity/lepton-lib"
+keywords = []
+license = "MPL-2.0"
+readme = "README.md"
+repository = "https://github.com/lepton-cybersecurity/lepton-lib"
+
+[dependencies]
+aes = "0.9.0"
+aes-gcm = "0.10.3"
+
+argon2 = "0.5.3"
+base64 = "0.22.1"
+bs58 = "0.5.1"
+cipher = "0.5.2"
+
+generic-array = "1.4.1"
+getrandom = "0.4.2"
+hex = "0.4.3"
+
+pqcrypto-mldsa = "0.1.2"
+pqcrypto-mlkem = "0.1.1"
+pqcrypto-traits = "0.3.5"
+
+sha3 = "0.12.0"
+thiserror = "2.0.18"
+
+xts-mode = "0.6.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.186"
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["memoryapi", "winnt"] }
+
+[dev-dependencies]
+cargo-husky = { version = "1.5.0", default-features = true, features = [
+    "user-hooks",
+] }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = "warn"
+nursery = "warn"
+perf = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+redundant_type_annotations = "warn"
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = "symbols"
+debug-assertions = false
+overflow-checks = true
+lto = "fat"
+panic = "unwind"
+incremental = false
+codegen-units = 1
+rpath = false
+
+[profile.min-size]
+inherits = "release"
+opt-level = "z"
+strip = "symbols"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
